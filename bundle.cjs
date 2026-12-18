@@ -1,0 +1,10 @@
+// Run node bundle.cjs to rebuild the offline edition.
+const fs = require('node:fs')
+const read = file => fs.readFileSync(file,'utf8')
+const font = fs.readFileSync('fredoka-latin-700-normal.woff2').toString('base64')
+const css = read('game.css').replace('fredoka-latin-700-normal.woff2','data:font/woff2;base64,'+font)
+const html = read('index.html')
+  .replace('<link rel="stylesheet" href="game.css">',()=>'<style>'+css+'</style>')
+  .replace(/<script src="(.*?)"><\/script>/g,(_,file)=>'<script>'+read(file)+'</script>')
+  .replace('</html>',()=>'<!-- Fredoka font license\n'+read('LICENSE')+'\n-->\n</html>')
+fs.writeFileSync('Unicorn Leap.html',html)

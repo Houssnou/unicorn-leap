@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unicorn Leap!</title>
+<link rel="stylesheet" href="game.css">
+<main>
+<svg id="world" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header><button class="pill" id="wallet" aria-label="Coins and shop"></button><div id="distance" hidden></div>
+<button id="sound" class="circle" aria-label="Toggle sound"></button>
+<button id="help" class="circle" aria-label="How to play">?</button>
+<button id="pause" class="circle" aria-label="Pause" hidden>Ⅱ</button></header>
+<div id="home">
+<div class="modes"><button id="map"></button><button id="race">⚑ 2P Race</button></div>
+<h1 aria-label="Unicorn Leap!"><span data-text="Unicorn">Unicorn</span><span data-text="Leap!">Leap!</span></h1>
+<nav>
+<button class="side" id="edit"><i></i>Character</button>
+<button id="play" class="action"><svg viewBox="0 0 40 44"><path d="M5 7Q5 -1 13 3L36 17Q43 22 36 27L13 41Q5 45 5 37Z" fill="white" stroke="#c57217" stroke-width="3"/></svg>Play</button>
+<button class="side" id="shop"><i><svg viewBox="0 0 64 64"><g stroke="#733779" stroke-width="3.5" stroke-linejoin="round"><path fill="#ffe581" d="M9 24H55V55H9Z"/><path fill="#9b66c9" d="M17 55V36H30V55M37 36H48V46H37Z"/><path fill="#ff6799" d="M4 23L13 9H51L60 23Q60 35 46 28Q39 34 32 28Q24 34 18 28Q4 35 4 23Z"/></g><path d="M19 25L24 11H30V26Q24 32 19 25M35 11H41L45 25Q40 31 35 26Z" fill="white"/></svg></i>Shop</button>
+</nav></div>
+<div id="hint" hidden>Tap or press Space to jump</div>
+<div id="scores" hidden><span></span><span></span></div>
+<dialog id="panel"></dialog>
+</main>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</html>
